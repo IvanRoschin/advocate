@@ -6,6 +6,7 @@ export type ServiceSectionKey =
   | 'benefits'
   | 'process'
   | 'faq'
+  | 'content'
   | 'relatedArticles'
   | 'reviews'
   | 'cta'
@@ -31,8 +32,7 @@ type ServiceGroupLayoutInput = {
 };
 
 export type ServiceLayoutNodeInput =
-  | ServiceSectionLayoutInput
-  | ServiceGroupLayoutInput;
+  ServiceSectionLayoutInput | ServiceGroupLayoutInput;
 
 export type ServiceLayoutNode =
   | {
@@ -87,6 +87,12 @@ type ServiceFaqDto = {
   items: ServiceFaqItemDto[];
 };
 
+/** Розгорнутий SEO-текст послуги (HTML: h2/h3, p, ul, table). */
+type ServiceContentDto = {
+  title: string;
+  html: string;
+};
+
 type ServiceCtaDto = {
   title: string;
   description: string;
@@ -98,6 +104,7 @@ export type ServiceSectionsDto = {
   benefits?: ServiceBenefitsDto;
   process?: ServiceProcessDto;
   faq?: ServiceFaqDto;
+  content?: ServiceContentDto;
   cta?: ServiceCtaDto;
 };
 

@@ -116,6 +116,8 @@ const normalize = (values: ServiceFormValues): ServiceFormValues => ({
   benefitsTitle: values.benefitsTitle.trim(),
   processTitle: values.processTitle.trim(),
   faqTitle: values.faqTitle.trim(),
+  contentTitle: values.contentTitle.trim(),
+  contentHtml: values.contentHtml.trim(),
   ctaTitle: values.ctaTitle.trim(),
   ctaDescription: values.ctaDescription.trim(),
   ctaButtonLabel: values.ctaButtonLabel.trim(),
@@ -186,6 +188,10 @@ const buildSections = (values: ServiceFormValues): ServiceSectionsDto => {
         }
       : undefined;
 
+  const content = normalized.contentHtml
+    ? { title: normalized.contentTitle, html: normalized.contentHtml }
+    : undefined;
+
   const cta =
     normalized.ctaTitle ||
     normalized.ctaDescription ||
@@ -202,6 +208,7 @@ const buildSections = (values: ServiceFormValues): ServiceSectionsDto => {
     ...(benefits ? { benefits } : {}),
     ...(process ? { process } : {}),
     ...(faq ? { faq } : {}),
+    ...(content ? { content } : {}),
     ...(cta ? { cta } : {}),
   };
 };
@@ -299,6 +306,8 @@ const ServiceForm = (props: Props) => {
       ),
       processTitle: initialValues?.sections?.process?.title ?? '',
       processSteps: ensureMutableArray(initialValues?.sections?.process?.steps),
+      contentTitle: initialValues?.sections?.content?.title ?? '',
+      contentHtml: initialValues?.sections?.content?.html ?? '',
       faqTitle: initialValues?.sections?.faq?.title ?? '',
       faqItems: ensureMutableArray(initialValues?.sections?.faq?.items),
       ctaTitle: initialValues?.sections?.cta?.title ?? '',
@@ -410,6 +419,20 @@ const ServiceForm = (props: Props) => {
                   multiple={false}
                 />
               </motion.div>
+            </AdminFormSection>
+
+            <AdminFormSection title="Детальний опис (SEO-текст)">
+              <div className="grid gap-4">
+                <Input
+                  name="contentTitle"
+                  label="Заголовок блоку (H2), напр. «Стягнення боргу: що потрібно знати»"
+                />
+                <Textarea
+                  name="contentHtml"
+                  label="Текст у HTML: <h2>, <h3>, <p>, <ul>, <table>. Рекомендовано 600–1200 слів."
+                  rows={18}
+                />
+              </div>
             </AdminFormSection>
 
             <AdminFormSection title="Hero">

@@ -8,6 +8,7 @@ export type ServiceSectionKey =
   | 'faq'
   | 'reviews'
   | 'cta'
+  | 'content'
   | 'relatedArticles'
   | 'footer';
 
@@ -20,6 +21,7 @@ export const defaultServiceLayout: LayoutNode<ServiceSectionKey>[] = [
     display: true,
     wrapperClassName: 'container py-10 lg:py-14 space-y-10',
     items: [
+      { key: 'content', display: true },
       { key: 'benefits', display: true },
       { key: 'process', display: true },
       { key: 'faq', display: true },

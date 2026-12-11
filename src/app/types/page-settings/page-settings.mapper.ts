@@ -3,9 +3,17 @@ import type {
   PageSectionKey,
 } from '@/app/types';
 
+// Повний перелік ключів секцій. Раніше тут бракувало relatedArticles,
+// serviceLink та секцій головної — при збереженні layout в адмінці вони
+// мовчки вирізалися (так зник блок «Повʼязані статті» на послугах).
 const PAGE_SECTION_KEYS: PageSectionKey[] = [
+  'socials',
   'header',
   'hero',
+  'services',
+  'about',
+  'practices',
+  'advantages',
   'content',
   'share',
   'related',
@@ -15,7 +23,12 @@ const PAGE_SECTION_KEYS: PageSectionKey[] = [
   'process',
   'faq',
   'cta',
+  'relatedArticles',
+  'serviceLink',
+  'whyChooseMe',
+  'order',
   'footer',
+  'scrollToTop',
 ];
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
