@@ -16,7 +16,12 @@ const BLOG_DESCRIPTION =
   'Статті адвоката Івана Рощина про цивільне, господарське та адміністративне право: практичні поради, роз’яснення законодавства, судова практика.';
 
 type BlogPageProps = {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; page?: string }>;
+};
+
+const parsePage = (raw?: string) => {
+  const n = Number.parseInt(raw ?? '', 10);
+  return Number.isFinite(n) && n > 1 ? n : 1;
 };
 
 /**
@@ -29,13 +34,19 @@ type BlogPageProps = {
 export async function generateMetadata({
   searchParams,
 }: BlogPageProps): Promise<Metadata> {
-  const { category } = await searchParams;
+  const { category, page: rawPage } = await searchParams;
+  const page = parsePage(rawPage);
 
   if (!category) {
+    // /blog?page=N — окремі індексовані сторінки зі своїм canonical,
+    // щоб Google знаходив статті поза першою сторінкою.
+    const path = page > 1 ? `/blog?page=${page}` : '/blog';
     return buildMetadata({
-      title: BLOG_TITLE,
+      title:
+        page > 1 ? `Блог адвоката — сторінка ${page} | Іван Рощин` : BLOG_TITLE,
       description: BLOG_DESCRIPTION,
-      path: '/blog',
+      path,
+      canonical: path,
       imageUrl: '/images/ivan_roschin.webp',
     });
   }
@@ -52,11 +63,13 @@ export async function generateMetadata({
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
-  const { category } = await searchParams;
+  const { category, page: rawPage } = await searchParams;
+  const page = parsePage(rawPage);
 
   const [list, recent, categories] = await Promise.all([
     articlePublicActions.list({
       categorySlug: category,
+      page,
       limit: BLOG_PAGE_SIZE,
     }),
     articlePublicActions.recent(5),
@@ -72,6 +85,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           category,
           initialItems: list.items,
           hasMore: list.hasMore,
+          page,
+          totalPages: Math.max(
+            1,
+            Math.ceil((list.total ?? 0) / BLOG_PAGE_SIZE)
+          ),
           recent,
           categories,
         },

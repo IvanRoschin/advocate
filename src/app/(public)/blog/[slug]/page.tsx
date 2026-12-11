@@ -7,6 +7,8 @@ import { reviewPublicActions } from '@/app/actions/review.actions';
 import PublicReviewForm from '@/app/components/forms/public/PublicReviewForm';
 import { baseUrl } from '@/app/config/routes';
 import { generateMetadata as buildMetadata } from '@/app/helpers/generateMetadata';
+import { buildBreadcrumbJsonLd } from '@/app/helpers/breadcrumbJsonLd';
+import { buildDescription, fitTitle } from '@/app/helpers/seoText';
 import { LayoutNode, renderLayout } from '@/app/lib/layouts/renderLayout';
 import { parseArticleContent } from '@/lib/toc/parseArticleContent';
 
@@ -33,13 +35,11 @@ export async function generateMetadata({
   const cover = article.src?.[0];
   const isDraft = article.status === 'draft' || !article.publishedAt;
 
-  const title = /Рощин/i.test(article.title)
-    ? article.title
-    : `${article.title} | Іван Рощин`;
+  const title = fitTitle(article.title);
 
   return buildMetadata({
     title,
-    description: article.subtitle ?? article.summary ?? undefined,
+    description: buildDescription(article.subtitle, article.summary),
     path: `/blog/${article.slug}`,
     imageUrl: cover ?? '/images/ivan_roschin.webp',
     ogType: 'article',
@@ -79,19 +79,17 @@ export default async function BlogArticlePage({
   const { minutes } = estimateReadTimeFromHtml(article.content);
   const { html, toc } = parseArticleContent(article.content);
 
-  const related = article.category?.id
-    ? await articlePublicActions.related({
-        categoryId: article.category.id,
-        excludeSlug: article.slug,
-        limit: 6,
-      })
-    : [];
+  const related = await articlePublicActions.related({
+    categoryId: article.category?.id ?? null,
+    excludeSlug: article.slug,
+    limit: 6,
+  });
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: article.title,
-    description: article.subtitle ?? article.summary ?? undefined,
+    description: buildDescription(article.subtitle, article.summary),
     datePublished: article.publishedAt ?? undefined,
     dateModified: article.updatedAt ?? article.publishedAt ?? undefined,
     mainEntityOfPage: url,
@@ -131,6 +129,17 @@ export default async function BlogArticlePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildBreadcrumbJsonLd([
+              { name: 'Блог', path: '/blog' },
+              { name: article.title, path: `/blog/${article.slug}` },
+            ])
+          ),
+        }}
       />
       <main className="bg-background text-foreground min-h-screen">
         {renderLayout<ArticleSectionKey, BlogArticleSectionProps>({

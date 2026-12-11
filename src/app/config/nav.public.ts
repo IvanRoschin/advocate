@@ -1,5 +1,5 @@
 import { FaEnvelope, FaMoneyBillWave } from 'react-icons/fa';
-import { FiBookOpen, FiHome, FiUser } from 'react-icons/fi';
+import { FiBookOpen, FiHome, FiTag, FiUser } from 'react-icons/fi';
 import { GrBusinessService } from 'react-icons/gr';
 
 import { routes } from '@/app/config/routes';
@@ -14,6 +14,7 @@ const navIcons = {
   home: FiHome,
   about: FiUser,
   services: GrBusinessService,
+  prices: FiTag,
   blog: FiBookOpen,
   payments: FaMoneyBillWave,
   contact: FaEnvelope,
@@ -22,7 +23,7 @@ const navIcons = {
 // Anonymous visitors only ever need this — split out from admin/client/manager
 // so the public bundle (every homepage/marketing page) doesn't have to pull
 // in signOut, admin routes, or client-portal nav data. See nav.private.ts.
-// Десктоп: 5 пунктів. «Головна» — це логотип, «Практики» дублювали «Послуги».
+// Десктоп: 6 пунктів («Ціни» — під запити «ціна послуг адвоката»). «Головна» — це логотип, «Практики» дублювали «Послуги».
 export const PUBLIC_NAV_ITEMS: readonly NavItem[] = [
   {
     key: 'about',
@@ -36,6 +37,12 @@ export const PUBLIC_NAV_ITEMS: readonly NavItem[] = [
     label: 'Послуги',
     Icon: navIcons.services,
     startsWith: true,
+  },
+  {
+    key: 'prices',
+    href: routes.public.prices,
+    label: 'Ціни',
+    Icon: navIcons.prices,
   },
   {
     key: 'blog',

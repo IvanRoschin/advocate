@@ -7,6 +7,8 @@ import { reviewPublicActions } from '@/app/actions/review.actions';
 import { servicePublicActions } from '@/app/actions/service.actions';
 import { baseUrl } from '@/app/config/routes';
 import { generateMetadata as buildMetadata } from '@/app/helpers/generateMetadata';
+import { buildBreadcrumbJsonLd } from '@/app/helpers/breadcrumbJsonLd';
+import { buildDescription, fitTitle } from '@/app/helpers/seoText';
 import { LayoutNode, renderLayout } from '@/app/lib/layouts/renderLayout';
 import { ServiceSectionKey } from '@/app/types';
 
@@ -20,7 +22,7 @@ type ServicePageProps = {
   params: Promise<{ slug: string }>;
 };
 
-const SERVICE_TITLE_SUFFIX = 'адвокат у Києві | Іван Рощин';
+const SERVICE_TITLE_SUFFIX = ' — адвокат у Києві';
 
 export async function generateMetadata({
   params,
@@ -37,10 +39,10 @@ export async function generateMetadata({
   }
   if (!service) return {};
 
+  // seoTitle з адмінки — як є; автоматичний — з брендом, лише якщо вміщається.
   const title =
-    service.seoTitle?.trim() || `${service.title} — ${SERVICE_TITLE_SUFFIX}`;
-  const description =
-    service.seoDescription?.trim() || service.summary?.trim() || undefined;
+    service.seoTitle?.trim() || fitTitle(service.title, SERVICE_TITLE_SUFFIX);
+  const description = buildDescription(service.seoDescription, service.summary);
 
   return buildMetadata({
     title,
@@ -101,10 +103,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
   });
 
   const [articles, reviews, rawLayout] = await Promise.all([
-    articlePublicActions.list({
-      categorySlug: slug,
-      limit: 10,
-    }),
+    // Раніше: list({ categorySlug: slug }) — категорії зі slug послуги не
+    // існує, тож після фіксу «невідома категорія → порожньо» блок статей
+    // на послугах зник. Тепер — статті, привʼязані до послуги (+ свіжі).
+    articlePublicActions.forService({ serviceId: service.id, limit: 6 }),
 
     reviewPublicActions.list({
       targetType: 'service',
@@ -118,7 +120,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   const sectionProps: ServiceSectionProps = {
     service,
-    articles: articles.items,
+    articles,
     reviews: reviews.items,
     reviewForm: <LazyReviewForm targetType="service" targetId={service.id} />,
   };
@@ -129,6 +131,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(buildServiceJsonLd(service)),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildBreadcrumbJsonLd([
+              { name: 'Послуги', path: '/services' },
+              { name: service.title, path: `/services/${service.slug}` },
+            ])
+          ),
         }}
       />
       <main className="bg-background text-foreground min-h-screen">

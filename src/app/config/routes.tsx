@@ -15,6 +15,7 @@ export const routes = {
     notFound: '/not-found',
     privacyPolicy: '/privacy-policy',
     offer: '/offer',
+    prices: '/tsiny',
     dashboard: '/signin',
 
     auth: {
