@@ -31,6 +31,8 @@ export interface InfiniteScrollHandle<T> {
 interface InfiniteScrollProps<T> {
   initialData: T[];
   initialHasMore?: boolean;
+  /** Номер сторінки, з якої відрендерено initialData (SSR ?page=N). */
+  initialPage?: number;
   loadMore: (page: number) => Promise<PageResult<T>>;
   renderContent: (items: T[]) => ReactNode;
   emptyState?: ReactNode;
@@ -42,6 +44,7 @@ function InfiniteScrollInner<T>(
   {
     initialData,
     initialHasMore = true,
+    initialPage = 1,
     loadMore,
     renderContent,
     emptyState,
@@ -56,7 +59,7 @@ function InfiniteScrollInner<T>(
   // інвертоване: при hasMore=true довантаження не запускалось взагалі).
   const [allLoaded, setAllLoaded] = useState(!initialHasMore);
 
-  const pageRef = useRef(1);
+  const pageRef = useRef(initialPage);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   const isLoadingRef = useRef(false);

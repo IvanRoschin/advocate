@@ -9,6 +9,7 @@ import {
 } from '@/app/types';
 import { Header, ScrollToTopButton, Socials } from '@/components';
 import { BlogArticlesFeed } from './BlogArticlesFeed';
+import { BlogPagination } from './BlogPagination';
 import BlogAside from './BlogAside';
 import BlogHero from './BlogHero';
 /* --------------------------------- Types ---------------------------------- */
@@ -17,6 +18,8 @@ type BlogSectionProps = {
   category?: string;
   initialItems: ArticleListItemDto[];
   hasMore: boolean;
+  page: number;
+  totalPages: number;
   recent: BlogRecentPostItemDto[];
   categories: BlogCategoryItemDto[];
 };
@@ -45,6 +48,8 @@ const ArticlesSection: BlogSectionComponent = ({
   initialItems,
   hasMore,
   category,
+  page,
+  totalPages,
 }) => (
   <section className="min-w-0 flex-1">
     {/*
@@ -52,11 +57,13 @@ const ArticlesSection: BlogSectionComponent = ({
       компонент перемонтовується, інакше InfiniteScroll лишав старий список.
     */}
     <BlogArticlesFeed
-      key={category ?? 'all'}
+      key={`${category ?? 'all'}-${page}`}
       initialItems={initialItems}
       hasMore={hasMore}
       category={category}
+      page={page}
     />
+    <BlogPagination page={page} totalPages={totalPages} category={category} />
   </section>
 );
 

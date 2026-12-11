@@ -7,6 +7,7 @@ export * from './content/sections/hero';
 export * from './content/sections/order';
 export * from './content/sections/practices';
 export * from './content/sections/process';
+export * from './content/pages/prices';
 export * from './content/sections/reviews';
 export * from './content/sections/services';
 export * from './content/sections/whyChooseMe';

@@ -24,6 +24,7 @@ export const footerSection = {
       items: [
         { id: 'about', title: 'Про мене', route: 'about' as const },
         { id: 'services', title: 'Послуги', route: 'services' as const },
+        { id: 'prices', title: 'Ціни', route: 'prices' as const },
         {
           id: 'contact',
           title: 'Контакти',

@@ -86,12 +86,23 @@ export const articlePublicActions = {
   ),
 
   related: createAction<
-    { categoryId: string; excludeSlug: string; limit?: number },
+    { categoryId?: string | null; excludeSlug: string; limit?: number },
     ArticleListItemDto[]
   >(async ({ args }) => {
     const raw = await articleQueries.related(args);
     return raw.map(mapPublicRowToListItem);
   }),
+
+  forService: createAction<
+    { serviceId: string; limit?: number },
+    ArticleListItemDto[]
+  >(
+    async ({ args }) => {
+      const raw = await articleQueries.forService(args);
+      return raw.map(mapPublicRowToListItem);
+    },
+    { buildFallback: [] }
+  ),
 
   categories: createAction<void, BlogCategoryItemDto[]>(
     async () => {

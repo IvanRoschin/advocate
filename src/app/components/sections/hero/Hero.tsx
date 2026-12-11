@@ -1,7 +1,9 @@
 import { FaTelegram, FaViber } from 'react-icons/fa';
 import { FiCheck } from 'react-icons/fi';
 
-import { getRouteUrl } from '@/app/config/routes';
+import Link from 'next/link';
+
+import { getRouteUrl, routes } from '@/app/config/routes';
 import {
   formatServicePrice,
   getServicePrice,
@@ -32,13 +34,6 @@ const Hero = () => {
   );
 
   const consultationPrice = getServicePrice(heroSection.consultationSlug);
-  const note = [
-    consultationPrice &&
-      `Консультація адвоката — ${formatServicePrice(consultationPrice)}`,
-    heroSection.note,
-  ]
-    .filter(Boolean)
-    .join(' • ');
 
   return (
     <section
@@ -142,7 +137,21 @@ const Hero = () => {
             </div>
           )}
 
-          <p className="text-hero-note mt-6 text-xs">{note}</p>
+          <p className="text-hero-note mt-6 text-xs">
+            {consultationPrice && (
+              <>
+                <Link
+                  href={routes.public.prices}
+                  className="hover:text-accent underline underline-offset-4"
+                >
+                  Консультація адвоката —{' '}
+                  {formatServicePrice(consultationPrice)}
+                </Link>
+                {' • '}
+              </>
+            )}
+            {heroSection.note}
+          </p>
         </div>
 
         <div className="relative hidden aspect-[2/3] w-full max-w-sm justify-self-end overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10 lg:block">

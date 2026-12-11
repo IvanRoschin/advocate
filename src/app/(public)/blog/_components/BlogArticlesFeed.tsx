@@ -13,6 +13,7 @@ interface BlogArticlesFeedProps {
   initialItems: ArticleListItemDto[];
   hasMore: boolean;
   category?: string;
+  page?: number;
 }
 type ArticlesListData = {
   items: ArticleListItemDto[];
@@ -23,6 +24,7 @@ export function BlogArticlesFeed({
   initialItems,
   hasMore,
   category,
+  page = 1,
 }: BlogArticlesFeedProps) {
   const loadMore = async (page: number) => {
     const params = new URLSearchParams({
@@ -48,6 +50,7 @@ export function BlogArticlesFeed({
     <InfiniteScroll
       initialData={initialItems}
       initialHasMore={hasMore}
+      initialPage={page}
       loadMore={loadMore}
       renderContent={items => (
         <ArticleListPreview items={items} baseHref={blog.path} />
