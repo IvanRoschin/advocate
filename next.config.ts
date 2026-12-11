@@ -40,6 +40,26 @@ const nextConfig: NextConfig = {
   // добавлении/переименовании услуг в БД (Service.slug) сверяйте с ней.
   async redirects() {
     return [
+      // AMP-версії старих WP-сторінок (/xxx/amp/) — на звичайну адресу;
+      // далі спрацьовує відповідний редирект нижче. Раніше вони давали 404
+      // (Search Console: «Не знайдено (404)»).
+      { source: '/amp', destination: '/', permanent: true },
+      { source: '/:path+/amp', destination: '/:path+', permanent: true },
+
+      // Старі/помилкові адреси, які Google досі сканує
+      { source: '/payment', destination: '/payments', permanent: true },
+      { source: '/contacts', destination: '/contact', permanent: true },
+      {
+        source: '/politika-konfidencialnosti',
+        destination: '/privacy-policy',
+        permanent: true,
+      },
+      {
+        source: '/proverka-nedvizhimosti',
+        destination: '/services/perevirka-nerukhomosti-pered-kupivleyu',
+        permanent: true,
+      },
+
       // Общие страницы
       { source: '/practise-areas', destination: '/services', permanent: true },
       { source: '/posluhy', destination: '/services', permanent: true },
