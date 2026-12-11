@@ -85,19 +85,85 @@ export const articleQueries = {
       .lean();
   },
 
+  /**
+   * «Схожі статті». Раніше — завжди N найновіших у категорії, тож старі
+   * статті не отримували жодного внутрішнього посилання («сироти» для
+   * Google), а статті без категорії не мали блоку взагалі.
+   * Тепер: наступні за датою статті тієї ж категорії по колу (кожна стаття
+   * отримує посилання від сусідніх), а нестача добирається свіжими
+   * статтями з інших категорій.
+   */
   async related(args: {
-    categoryId: string;
+    categoryId?: string | null;
     excludeSlug: string;
     limit?: number;
   }): Promise<ArticlePublicRow[]> {
-    return Article.find({
+    const limit = args.limit ?? 6;
+    const picked: ArticlePublicRow[] = [];
+
+    if (args.categoryId && Types.ObjectId.isValid(args.categoryId)) {
+      const sameCategory = await Article.find({
+        status: 'published',
+        categoryId: new Types.ObjectId(args.categoryId),
+      })
+        .sort(PUBLIC_SORT)
+        .limit(200)
+        .lean<ArticlePublicRow[]>();
+
+      const idx = sameCategory.findIndex(a => a.slug === args.excludeSlug);
+      const others = sameCategory.filter(a => a.slug !== args.excludeSlug);
+      // починаємо з наступної за поточною (по колу)
+      const start = idx >= 0 ? idx % Math.max(others.length, 1) : 0;
+      for (let i = 0; i < others.length && picked.length < limit; i++) {
+        picked.push(others[(start + i) % others.length]);
+      }
+    }
+
+    if (picked.length < limit) {
+      const exclude = [args.excludeSlug, ...picked.map(a => a.slug)];
+      const fill = await Article.find({
+        status: 'published',
+        slug: { $nin: exclude },
+      })
+        .sort(PUBLIC_SORT)
+        .limit(limit - picked.length)
+        .lean<ArticlePublicRow[]>();
+      picked.push(...fill);
+    }
+
+    return picked;
+  },
+
+  /**
+   * Статті для сторінки послуги: спершу ті, що привʼязані до послуги
+   * (serviceId), далі — найсвіжіші, щоб блок не був порожнім.
+   */
+  async forService(args: {
+    serviceId: string;
+    limit?: number;
+  }): Promise<ArticlePublicRow[]> {
+    const limit = args.limit ?? 6;
+    const linked = Types.ObjectId.isValid(args.serviceId)
+      ? await Article.find({
+          status: 'published',
+          serviceId: new Types.ObjectId(args.serviceId),
+        })
+          .sort(PUBLIC_SORT)
+          .limit(limit)
+          .lean<ArticlePublicRow[]>()
+      : [];
+
+    if (linked.length >= limit) return linked;
+
+    const fill = await Article.find({
       status: 'published',
-      categoryId: new Types.ObjectId(args.categoryId),
-      slug: { $ne: args.excludeSlug },
+      slug: { $nin: linked.map(a => a.slug) },
     })
       .sort(PUBLIC_SORT)
-      .limit(args.limit ?? 6)
+      .limit(limit - linked.length)
       .lean<ArticlePublicRow[]>();
+
+    return [...linked, ...fill];
   },
 
   async categories() {

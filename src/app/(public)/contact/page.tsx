@@ -34,6 +34,14 @@ export const metadata: Metadata = {
     description: contact.seo.openGraph.description,
     type: contact.seo.openGraph.type,
     url: new URL(contact.seo.openGraph.url, baseUrl).toString(),
+    images: [
+      {
+        url: new URL('/images/ivan_roschin.webp', baseUrl).toString(),
+        width: 680,
+        height: 1024,
+        alt: 'Адвокат Іван Рощин',
+      },
+    ],
   },
 };
 

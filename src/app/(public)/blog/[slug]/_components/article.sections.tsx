@@ -83,9 +83,7 @@ const BlogArticleRelatedSection: BlogArticleSectionComponent = ({
   if (!related?.length) return null;
   return (
     <section className="container pb-14">
-      <h2 className="text-accent mb-4 text-lg font-semibold">
-        Ще з цієї категорії
-      </h2>
+      <h2 className="text-accent mb-4 text-lg font-semibold">Схожі статті</h2>
       <ArticleListPreview items={related} baseHref="/blog" />
     </section>
   );
