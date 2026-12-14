@@ -164,7 +164,11 @@ const nextConfig: NextConfig = {
       },
       { source: '/comments/feed', destination: '/blog', permanent: true },
       { source: '/feed', destination: '/blog', permanent: true },
-      { source: '/wp-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+      {
+        source: '/wp-sitemap.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
     ];
   },
 };
