@@ -98,6 +98,9 @@ export type ServiceFormValues = {
     answer: string;
   }>;
 
+  contentTitle: string;
+  contentHtml: string;
+
   ctaTitle: string;
   ctaDescription: string;
   ctaButtonLabel: string;
@@ -155,6 +158,9 @@ export const createServiceFormSchema = Yup.object({
 
   benefitsTitle: textOptional(),
   benefitsItems: Yup.array().of(benefitsItemSchema).default([]),
+
+  contentTitle: textOptional(),
+  contentHtml: Yup.string().trim().default(''),
 
   processTitle: textOptional(),
   processSteps: Yup.array().of(processStepSchema).default([]),
@@ -220,6 +226,9 @@ export const updateServiceFormSchema = Yup.object({
   benefitsTitle: textOptional(),
   benefitsItems: Yup.array().of(benefitsItemSchema).default([]),
 
+  contentTitle: textOptional(),
+  contentHtml: Yup.string().trim().default(''),
+
   processTitle: textOptional(),
   processSteps: Yup.array().of(processStepSchema).default([]),
 
@@ -282,11 +291,17 @@ const serviceCtaSchema = Yup.object({
   buttonLabel: Yup.string().trim().default(''),
 });
 
+const serviceContentSchema = Yup.object({
+  title: Yup.string().trim().default(''),
+  html: Yup.string().trim().default(''),
+});
+
 const serviceSectionsSchema = Yup.object({
   hero: serviceHeroSchema.optional(),
   benefits: serviceBenefitsSchema.optional(),
   process: serviceProcessSchema.optional(),
   faq: serviceFaqSchema.optional(),
+  content: serviceContentSchema.optional().default(undefined),
   cta: serviceCtaSchema.optional(),
 });
 
@@ -337,6 +352,13 @@ const serviceSectionsPatchSchema = Yup.object({
         })
       )
       .optional(),
+  })
+    .optional()
+    .default(undefined),
+
+  content: Yup.object({
+    title: Yup.string().trim().optional(),
+    html: Yup.string().trim().optional(),
   })
     .optional()
     .default(undefined),
