@@ -11,3 +11,21 @@ export const formatPhone = (value: string): string => {
 
   return raw;
 };
+
+/**
+ * Приводить український номер до E.164 (+380XXXXXXXXX).
+ * Поле форми має префікс «+380», і клієнти часто дописують номер з нулем
+ * (+3800951983729) або вводять 0951983729 / 380951983729. Інші номери
+ * (іноземні) повертаються без змін.
+ */
+export const normalizePhone = (value: string): string => {
+  const raw = value.trim();
+  const digits = raw.replace(/\D/g, '');
+
+  let local: string | null = null;
+  if (/^3800\d{9}$/.test(digits)) local = digits.slice(4);
+  else if (/^380\d{9}$/.test(digits)) local = digits.slice(3);
+  else if (/^0\d{9}$/.test(digits)) local = digits.slice(1);
+
+  return local ? `+380${local}` : raw;
+};

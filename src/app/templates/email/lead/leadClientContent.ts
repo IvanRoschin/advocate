@@ -6,7 +6,7 @@ export function leadClientContent({ name }: LeadClientContentProps) {
   return `
   <p style="font-size: 15px; line-height: 1.6;">
     Привіт, ${name}!
-    Ми отримали вашу заявку та вже працюємо над нею.
+    Я отримав вашу заявку та вже працюю над нею.
   </p>
 
   <p style="font-size: 15px; line-height: 1.6;">
