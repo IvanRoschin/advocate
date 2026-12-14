@@ -54,6 +54,11 @@ const baseArticleSchema = {
     .trim()
     .max(200, 'Максимальна кількість символів 200'),
 
+  seoTitle: Yup.string()
+    .transform(emptyToUndefined)
+    .trim()
+    .max(70, 'SEO title — до 70 символів (оптимально до 60)'),
+
   summary: Yup.string()
     .transform(emptyToUndefined)
     .trim()
@@ -102,6 +107,7 @@ export const createArticleSchema = Yup.object({
 
   title: baseArticleSchema.title.required("Обов'язкове поле"),
   subtitle: baseArticleSchema.subtitle.optional(),
+  seoTitle: baseArticleSchema.seoTitle.optional(),
 
   summary: baseArticleSchema.summary.required("Обов'язкове поле"),
   content: baseArticleSchema.content.required("Обов'язкове поле"),
@@ -119,7 +125,6 @@ export const createArticleSchema = Yup.object({
   serviceId: baseArticleSchema.serviceId.required("Обов'язкове поле"),
 }).noUnknown(true);
 
-
 /* -------------------------------- Update (PATCH) -------------------------------- */
 
 export const updateArticleSchema = Yup.object({
@@ -127,6 +132,7 @@ export const updateArticleSchema = Yup.object({
 
   title: baseArticleSchema.title.optional(),
   subtitle: baseArticleSchema.subtitle.optional(),
+  seoTitle: baseArticleSchema.seoTitle.optional(),
 
   summary: baseArticleSchema.summary.optional(),
   content: baseArticleSchema.content.optional(),
@@ -150,4 +156,3 @@ export const updateArticleSchema = Yup.object({
         Array.isArray(v) ? v.length > 0 : v !== undefined
       )
   );
-

@@ -24,6 +24,8 @@ const ArticleSchema = new Schema(
 
     title: { type: String, required: true, trim: true },
     subtitle: { type: String, trim: true },
+    /** Title для пошуку (≤60 символів); якщо порожній — береться title. */
+    seoTitle: { type: String, trim: true, maxlength: 70 },
 
     summary: { type: String, required: true, maxlength: 500 },
     content: { type: String, required: true },

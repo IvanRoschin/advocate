@@ -35,7 +35,7 @@ export async function generateMetadata({
   const cover = article.src?.[0];
   const isDraft = article.status === 'draft' || !article.publishedAt;
 
-  const title = fitTitle(article.title);
+  const title = article.seoTitle?.trim() || fitTitle(article.title);
 
   return buildMetadata({
     title,

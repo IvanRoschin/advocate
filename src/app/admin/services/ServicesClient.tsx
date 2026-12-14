@@ -50,7 +50,7 @@ export default function ServicesClient({ initialServices }: Props) {
 
   const handleEdit = useCallback(
     (service: ServiceResponseDTO) => {
-      router.push(routes.api.admin.services + `/${service._id}/edit`);
+      router.push(`${routes.admin.content.services}/${service._id}/edit`);
     },
     [router]
   );
