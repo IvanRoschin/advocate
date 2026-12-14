@@ -26,6 +26,11 @@ export const footerSection = {
         { id: 'services', title: 'Послуги', route: 'services' as const },
         { id: 'prices', title: 'Ціни', route: 'prices' as const },
         {
+          id: 'irpin',
+          title: 'Адвокат в Ірпені та Бучі',
+          route: 'irpin' as const,
+        },
+        {
           id: 'contact',
           title: 'Контакти',
           route: 'contact' as const,

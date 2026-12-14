@@ -8,6 +8,7 @@ describe('contactMethodFromHref', () => {
     ['mailto:a@b.ua', 'email'],
     ['https://t.me/ivanroschin', 'telegram'],
     ['viber://chat?number=%2B380951983729', 'viber'],
+    ['https://wa.me/380951983729', 'whatsapp'],
     ['/services', null],
     ['https://instagram.com/x', null],
   ])('%s -> %s', (href, expected) => {

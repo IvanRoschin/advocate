@@ -71,16 +71,17 @@ const basePublicFields = {
     )
     .required('Вкажіть ваше імʼя'),
 
+  // Email у публічній формі необовʼязковий: для звʼязку достатньо телефону.
   email: Yup.string()
     .trim()
-    .email('Вкажіть коректний email')
-    .max(255, 'Email не може бути довшим за 255 символів')
-    .test(
-      'local-part-length',
-      'Вкажіть коректний email',
-      hasValidEmailLocalPartLength
+    .default('')
+    .test('email-format', 'Вкажіть коректний email', value =>
+      value ? Yup.string().email().isValidSync(value) : true
     )
-    .required('Вкажіть email'),
+    .max(255, 'Email не може бути довшим за 255 символів')
+    .test('local-part-length', 'Вкажіть коректний email', value =>
+      value ? hasValidEmailLocalPartLength(value) : true
+    ),
 
   phone: Yup.string()
     .trim()
@@ -148,16 +149,17 @@ export const adminLeadSubmitSchema: Yup.ObjectSchema<LeadAdminFormSubmitValues> 
       )
       .required('Вкажіть імʼя'),
 
+    // Лід із дзвінка може бути без email; він потрібен лише для конвертації в клієнта.
     email: Yup.string()
       .trim()
-      .email('Вкажіть коректний email')
-      .max(255, 'Email не може бути довшим за 255 символів')
-      .test(
-        'local-part-length',
-        'Вкажіть коректний email',
-        hasValidEmailLocalPartLength
+      .default('')
+      .test('email-format', 'Вкажіть коректний email', value =>
+        value ? Yup.string().email().isValidSync(value) : true
       )
-      .required('Вкажіть email'),
+      .max(255, 'Email не може бути довшим за 255 символів')
+      .test('local-part-length', 'Вкажіть коректний email', value =>
+        value ? hasValidEmailLocalPartLength(value) : true
+      ),
 
     phone: Yup.string()
       .trim()

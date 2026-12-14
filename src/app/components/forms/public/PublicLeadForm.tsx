@@ -112,7 +112,7 @@ export default function PublicLeadForm({
             className="grid grid-cols-1 gap-3 sm:grid-cols-2"
           >
             <Input name="name" label="Імʼя" required />
-            <Input name="email" label="Email" type="email" required />
+            <Input name="email" label="Email (необовʼязково)" type="email" />
             <Input name="phone" label="Телефон" type="tel" required />
           </motion.div>
 

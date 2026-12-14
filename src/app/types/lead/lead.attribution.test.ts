@@ -71,3 +71,27 @@ describe('createLeadRequestSchema attribution', () => {
     expect(r.attribution?.last).toEqual({ utmSource: 'google' });
   });
 });
+
+describe('createLeadRequestSchema email', () => {
+  const base = {
+    name: 'Іван',
+    phone: '+380501234567',
+    source: 'home',
+    consent: true,
+    website: '',
+    turnstileToken: 't',
+  };
+
+  it('accepts a lead without email', async () => {
+    const r = await createLeadRequestSchema.validate(base, {
+      stripUnknown: true,
+    });
+    expect(r.email).toBe('');
+  });
+
+  it('still rejects a malformed email', async () => {
+    await expect(
+      createLeadRequestSchema.validate({ ...base, email: 'not-an-email' })
+    ).rejects.toThrow('Вкажіть коректний email');
+  });
+});

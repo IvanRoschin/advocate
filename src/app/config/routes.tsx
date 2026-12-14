@@ -16,6 +16,7 @@ export const routes = {
     privacyPolicy: '/privacy-policy',
     offer: '/offer',
     prices: '/tsiny',
+    irpin: '/advokat-irpin',
     dashboard: '/signin',
 
     auth: {

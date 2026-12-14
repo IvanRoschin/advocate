@@ -13,6 +13,7 @@ const customNames: Record<string, string> = {
   services: 'Послуги',
   contact: 'Контакти',
   tsiny: 'Ціни',
+  'advokat-irpin': 'Адвокат в Ірпені',
   admin: 'Адмінка',
   users: 'Адміни',
   categories: 'Категорії',
