@@ -11,6 +11,7 @@ import type {
 
 import RelatedArticles from './RelatedArticles';
 import ServiceBenefits from './ServiceBenefits';
+import ServiceContent from './ServiceContent';
 import ServiceCta from './ServiceCta';
 import ServiceFaq from './ServiceFaq';
 import ServiceHero from './ServiceHero';
@@ -29,6 +30,10 @@ const ServiceHeaderSection: ServiceSectionComponent = () => <Header />;
 
 const ServiceHeroSection: ServiceSectionComponent = ({ service }) => (
   <ServiceHero service={service} />
+);
+
+const ServiceContentSection: ServiceSectionComponent = ({ service }) => (
+  <ServiceContent service={service} />
 );
 
 const ServiceBenefitsSection: ServiceSectionComponent = ({ service }) => (
@@ -70,6 +75,7 @@ export const SERVICE_SECTIONS: Record<
 > = {
   header: ServiceHeaderSection,
   hero: ServiceHeroSection,
+  content: ServiceContentSection,
   benefits: ServiceBenefitsSection,
   process: ServiceProcessSection,
   faq: ServiceFaqSection,

@@ -52,6 +52,8 @@ const SECTION_LABELS: Record<string, string> = {
   process: 'Процес',
   faq: 'Поширені питання',
   cta: 'Заклик до дії',
+  relatedArticles: 'Повʼязані статті',
+  serviceLink: 'Повʼязана послуга',
   whyChooseMe: 'Чому обирають мене',
   order: 'Форма заявки',
   footer: 'Footer секція',
