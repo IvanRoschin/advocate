@@ -19,6 +19,7 @@ declare global {
  * - click_telegram  — Telegram link clicked
  * - click_viber     — Viber link clicked
  * - click_email     — mailto: link clicked
+ * - click_whatsapp  — WhatsApp (wa.me) link clicked
  */
 export function trackEvent(name: string, params?: GtagParams) {
   try {
@@ -31,7 +32,8 @@ export function trackEvent(name: string, params?: GtagParams) {
   }
 }
 
-export type ContactMethod = 'phone' | 'telegram' | 'viber' | 'email';
+export type ContactMethod =
+  'phone' | 'telegram' | 'viber' | 'whatsapp' | 'email';
 
 /** Maps a link href to a contact method, or null if it is not a contact link. */
 export function contactMethodFromHref(href: string): ContactMethod | null {
@@ -44,6 +46,7 @@ export function contactMethodFromHref(href: string): ContactMethod | null {
     h.includes('viber.me/')
   )
     return 'viber';
+  if (h.startsWith('whatsapp:') || h.includes('wa.me/')) return 'whatsapp';
   if (h.startsWith('tg:') || h.includes('t.me/') || h.includes('telegram.me/'))
     return 'telegram';
   return null;
