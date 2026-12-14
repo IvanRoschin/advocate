@@ -35,11 +35,14 @@ function attributionLines(data: CreateLeadDTO): string[] {
 }
 
 export const notifyLeadCreated = createEntityNotifier<CreateLeadDTO>({
-  clientEmail: data => ({
-    to: data.email,
-    type: EmailTemplateType.LEAD_CLIENT,
-    props: { name: data.name },
-  }),
+  clientEmail: data =>
+    data.email
+      ? {
+          to: data.email,
+          type: EmailTemplateType.LEAD_CLIENT,
+          props: { name: data.name },
+        }
+      : null,
 
   adminEmail: data => ({
     type: EmailTemplateType.LEAD_ADMIN,
@@ -58,7 +61,7 @@ export const notifyLeadCreated = createEntityNotifier<CreateLeadDTO>({
       `Форма: ${data.source}`,
       ...attributionLines(data),
       `Імʼя: ${escapeHtml(data.name)}`,
-      `Email: ${escapeHtml(data.email)}`,
+      `Email: ${escapeHtml(data.email || '—')}`,
       `Телефон: ${escapeHtml(data.phone)}`,
     ];
 

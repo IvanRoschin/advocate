@@ -30,7 +30,7 @@ const leadSchema = new Schema(
     },
     email: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
       lowercase: true,
       index: true,
