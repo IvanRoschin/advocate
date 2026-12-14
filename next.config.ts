@@ -153,6 +153,18 @@ const nextConfig: NextConfig = {
         destination: '/blog?category=bankivski-spory',
         permanent: true,
       },
+      // Остатки WordPress: архивы, теги, авторы, фиды, sitemap
+      { source: '/author/:slug*', destination: '/', permanent: true },
+      { source: '/tag/:slug*', destination: '/blog', permanent: true },
+      { source: '/category/:slug*', destination: '/blog', permanent: true },
+      {
+        source: '/:year(\\d{4})/:month(\\d{2})',
+        destination: '/blog',
+        permanent: true,
+      },
+      { source: '/comments/feed', destination: '/blog', permanent: true },
+      { source: '/feed', destination: '/blog', permanent: true },
+      { source: '/wp-sitemap.xml', destination: '/sitemap.xml', permanent: true },
     ];
   },
 };
