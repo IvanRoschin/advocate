@@ -63,7 +63,9 @@ const Hero = () => {
                 fill
                 sizes="56px"
                 className="object-cover object-top"
-                priority
+                // без preload: бейдж прихований на lg+, і <link rel=preload>
+                // давав попередження "preloaded but not used" на десктопі
+                loading="eager"
               />
             </div>
             <div className="text-sm leading-tight">
@@ -161,7 +163,7 @@ const Hero = () => {
             fill
             sizes="(min-width: 1024px) 384px, 0px"
             className="object-cover object-top"
-            priority
+            preload
           />
         </div>
       </div>
