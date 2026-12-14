@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { normalizePhone } from '@/app/helpers/formatPhone';
 import { validate } from '@/app/helpers/validate';
 import { leadRepo } from '@/app/lib/repositories/lead.repo';
 import {
@@ -43,7 +44,7 @@ function normalizeLeadData(body: CreateLeadRequestDTO): CreateLeadDTO {
   return {
     name: body.name.trim(),
     email: body.email.trim().toLowerCase(),
-    phone: body.phone.trim(),
+    phone: normalizePhone(body.phone),
     message: body.message?.trim() ?? '',
     source: body.source,
     attribution: cleanLeadAttribution(body.attribution),

@@ -8,7 +8,7 @@ export interface LeadClientTemplateProps {
 
 export function leadClientTemplate(props: LeadClientTemplateProps) {
   return baseEmailLayout({
-    title: `Дякуємо${props.name ? `, ${props.name}` : ''} 👋`,
+    title: `Дякую${props.name ? `, ${props.name}` : ''} 👋`,
     content: leadClientContent(props),
     footer: legalFooter(),
   });
