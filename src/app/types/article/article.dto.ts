@@ -44,6 +44,7 @@ export type ArticleResponseDTO = {
 
   title: string;
   subtitle?: string;
+  seoTitle?: string;
 
   summary: string;
   content: string;
@@ -86,6 +87,7 @@ export type CreateArticleRequestDTO = {
   tags: string[];
 
   subtitle?: string;
+  seoTitle?: string;
   src?: CoverImageDto;
   slug?: string;
 };
@@ -118,6 +120,7 @@ export type ArticlePublicPageDto = {
 
   title: string;
   subtitle?: string;
+  seoTitle?: string;
 
   summary: string;
   content: string;
@@ -165,4 +168,3 @@ export type BlogRecentPostItemDto = {
   title: string;
   publishedAt?: Date;
 };
-

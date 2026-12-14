@@ -58,6 +58,7 @@ const normalize = (values: ArticleFormValues): ArticleFormValues => ({
   ...values,
   title: values.title.trim(),
   subtitle: values.subtitle?.trim() || '',
+  seoTitle: values.seoTitle?.trim() || '',
   summary: values.summary.trim(),
   tags: parseTags(values.tagsInput),
 });
@@ -85,6 +86,8 @@ const buildPatch = (
   const iSub = i.subtitle || '';
   const cSub = c.subtitle || '';
   if (cSub !== iSub) patch.subtitle = cSub;
+  if ((c.seoTitle || '') !== (i.seoTitle || ''))
+    patch.seoTitle = c.seoTitle || '';
 
   if (c.summary !== i.summary) patch.summary = c.summary;
   if (c.content !== i.content) patch.content = c.content;
@@ -142,6 +145,7 @@ const ArticleForm = (props: Props) => {
       status: initialValues?.status ?? 'draft',
       title: initialValues?.title ?? '',
       subtitle: initialValues?.subtitle ?? '',
+      seoTitle: initialValues?.seoTitle ?? '',
       summary: initialValues?.summary ?? '',
       content: initialValues?.content ?? '',
       tags: initialValues?.tags ?? [],
@@ -198,6 +202,7 @@ const ArticleForm = (props: Props) => {
             status: normalized.status as ArticleStatus,
             title: normalized.title,
             ...(normalized.subtitle ? { subtitle: normalized.subtitle } : {}),
+            ...(normalized.seoTitle ? { seoTitle: normalized.seoTitle } : {}),
             summary: normalized.summary,
             content: normalized.content,
             tags: normalized.tags,
@@ -250,6 +255,14 @@ const ArticleForm = (props: Props) => {
                   name="subtitle"
                   label="Підзаголовок"
                   placeholder="Введіть підзаголовок"
+                />
+              </motion.div>
+
+              <motion.div {...fieldMotion(0.07)} className="mt-3">
+                <Input
+                  name="seoTitle"
+                  label="SEO title (до 60 символів; порожньо — назва статті)"
+                  placeholder="Короткий заголовок для Google"
                 />
               </motion.div>
 

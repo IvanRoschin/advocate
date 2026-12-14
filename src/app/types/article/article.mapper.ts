@@ -29,6 +29,7 @@ export const mapArticleToResponse = (
   status: article.status,
   title: article.title,
   subtitle: article.subtitle ?? undefined,
+  seoTitle: article.seoTitle ?? undefined,
   summary: article.summary,
   content: article.content,
   tags: stringArray(article.tags),
@@ -93,6 +94,7 @@ export const mapPublicFullRowToPage = (
 
   title: article.title,
   subtitle: article.subtitle,
+  seoTitle: article.seoTitle,
 
   summary: article.summary,
   content: article.content,
