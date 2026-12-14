@@ -133,22 +133,26 @@ export function createEntityModule<
 
       const patch: TUpdateRepo & { slug?: string } = { ...data };
 
+      // Slug при оновленні НЕ перераховується з title:
+      // - PATCH без title давав slug '' → помилка валідації Mongoose → 500
+      //   (не можна було зберегти жодну правку послуги);
+      // - зміна назви тихо змінювала URL сторінки (втрата позицій у Google).
+      // Змінюємо slug лише якщо його явно передано.
       if (isSlugEnabled) {
-        ensureSlugRepo();
-        const slug = resolveSlug(patch);
-        const conflict = await config.repo.existsBySlug!(slug);
-        if (conflict) {
-          const current = await config.repo.findById(id);
+        const requested = (patch as { slug?: unknown }).slug;
+        const currentSlug = (existing as { slug?: string }).slug;
 
-          if (!current) {
-            throw new ValidationError(notFound);
-          }
+        if (typeof requested === 'string' && requested.trim()) {
+          ensureSlugRepo();
+          const slug = resolveSlug({ title: requested.trim() });
 
-          if ((current as { slug?: string }).slug !== slug) {
+          if (slug !== currentSlug && (await config.repo.existsBySlug!(slug))) {
             throw new ValidationError(slugConflict);
           }
+          patch.slug = slug;
+        } else {
+          delete (patch as { slug?: unknown }).slug;
         }
-        patch.slug = slug;
       }
 
       const updated = await config.repo.update(id, patch);

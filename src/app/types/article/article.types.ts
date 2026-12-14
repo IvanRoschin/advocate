@@ -31,6 +31,7 @@ export type ArticlePublicFullRow = {
 
   title: string;
   subtitle?: string;
+  seoTitle?: string;
 
   summary: string;
   content: string;
@@ -78,6 +79,7 @@ export type ArticleAdminRow = {
 
   title: string;
   subtitle?: string;
+  seoTitle?: string;
 
   summary: string;
   content: string;
@@ -104,6 +106,7 @@ export type ArticleLike = {
 
   title: string;
   subtitle?: string | null;
+  seoTitle?: string | null;
 
   summary: string;
   content: string;
