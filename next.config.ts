@@ -171,6 +171,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Шрифти, іконки та robots.txt Google сканує як окремі URL і показує в
+  // Search Console як «просканована, але не проіндексована». Явний noindex
+  // прибирає їх із помилок індексації (сторінки це не зачіпає).
+  async headers() {
+    const noindex = [{ key: 'X-Robots-Tag', value: 'noindex' }];
+    return [
+      { source: '/_next/static/:path*', headers: noindex },
+      { source: '/favicon.ico', headers: noindex },
+      { source: '/robots.txt', headers: noindex },
+    ];
+  },
 };
 
 export default nextConfig;
