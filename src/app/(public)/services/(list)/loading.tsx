@@ -1,6 +1,6 @@
 import { Skeleton } from '@/app/components';
 
-import { ServicesListSkeleton } from './_components/ServicesListSkeleton';
+import { ServicesListSkeleton } from '../_components/ServicesListSkeleton';
 
 export default function ServicesLoading() {
   return (

@@ -52,7 +52,7 @@ export const HeroSection = ({
                 className="text-muted-foreground text-sm"
                 dateTime={article.publishedAt}
               >
-                {formatDate(article.publishedAt)}
+                {formatDate(article.publishedAt, { withTime: false })}
               </time>
             ) : (
               <Badge variant="outline">draft</Badge>
@@ -96,7 +96,10 @@ export const HeroSection = ({
                 fill
                 sizes={variant.sizes}
                 useSkeleton
-                priority
+                // CldImage ігнорує `priority` (Next 16), тому явно.
+                preload
+                fetchPriority="high"
+                loading="eager"
                 className="object-cover"
               />
             </div>

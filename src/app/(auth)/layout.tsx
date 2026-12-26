@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { ReactNode } from 'react';
 
 import Footer from '@/app/components/footer/Footer';
@@ -6,6 +7,12 @@ import AuthAside from './_components/AuthAside';
 import AuthFeedbackProvider from './_components/AuthFeedbackProvider';
 
 export const dynamic = 'force-dynamic';
+
+// Не закривати ці адреси в robots.txt: тоді Google не побачить noindex.
+export const metadata: Metadata = {
+  title: 'Особистий кабінет | Іван Рощин',
+  robots: { index: false, follow: false },
+};
 
 type Props = {
   children: ReactNode;
