@@ -24,12 +24,14 @@ export function Providers({ children }: ProvidersProps) {
           <TopProgressBar />
           <PremiumLoader />
 
+          {/* Suspense лише навколо useSearchParams: якщо загорнути й children,
+              відповідь піде зі статусом 200 ще до notFound() на сторінці. */}
           <Suspense fallback={null}>
             <RouteLoadingReset />
-            <UserProvider>
-              <PageTransition>{children}</PageTransition>
-            </UserProvider>
           </Suspense>
+          <UserProvider>
+            <PageTransition>{children}</PageTransition>
+          </UserProvider>
 
           <Toaster position="top-right" richColors />
         </LoadingProvider>

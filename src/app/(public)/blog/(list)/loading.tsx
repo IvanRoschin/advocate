@@ -1,6 +1,6 @@
 import { Skeleton } from '@/app/components';
 
-import { ArticleListPreviewSkeleton } from './_components/ArticleListPreviewSkeleton';
+import { ArticleListPreviewSkeleton } from '../_components/ArticleListPreviewSkeleton';
 
 export default function BlogLoading() {
   return (

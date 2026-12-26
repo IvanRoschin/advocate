@@ -1,8 +1,6 @@
 export function formatDate(date: string | Date, includeRelative = false) {
-  const targetDate =
-    typeof date === 'string'
-      ? new Date(date.includes('T') ? date : `${date}T00:00:00`)
-      : date;
+  const isDateOnly = typeof date === 'string' && !date.includes('T');
+  const targetDate = new Date(isDateOnly ? `${date}T00:00:00` : date);
   const now = new Date();
 
   // Полная дата украинской локалью
@@ -10,6 +8,8 @@ export function formatDate(date: string | Date, includeRelative = false) {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
+    // Сервер (UTC) і браузер мають показати однакову дату, інакше React #418.
+    timeZone: isDateOnly ? undefined : 'Europe/Kiev',
   });
 
   if (!includeRelative) return fullDate;

@@ -71,6 +71,7 @@ export const mapServiceRowToListItem = (
   title: row.title,
   summary: row.summary,
   src: firstImage(row.src),
+  updatedAt: toIsoString(row.updatedAt),
 });
 
 export const mapPublicServiceRowToPage = (

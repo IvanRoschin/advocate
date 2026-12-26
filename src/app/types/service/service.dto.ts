@@ -168,6 +168,7 @@ export type ServiceListItemDto = {
   title: string;
   summary: string;
   src?: string;
+  updatedAt?: string;
 };
 
 export type ServicePublicPageDto = {

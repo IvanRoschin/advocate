@@ -18,6 +18,7 @@ export type ServiceListRow = {
   title: string;
   summary: string;
   src?: string[];
+  updatedAt?: Date;
 };
 
 export type ServicePublicFullRow = {
