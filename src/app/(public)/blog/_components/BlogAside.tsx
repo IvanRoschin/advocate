@@ -73,7 +73,7 @@ export default function BlogAside({
 
                 {p.publishedAt ? (
                   <p className="text-muted-foreground text-xs">
-                    {formatDate(p.publishedAt)}
+                    {formatDate(p.publishedAt, { withTime: false })}
                   </p>
                 ) : null}
               </li>

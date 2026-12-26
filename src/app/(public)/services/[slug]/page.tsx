@@ -1,5 +1,6 @@
 import { getServicePrice } from '@/app/config/servicePrices';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 import { articlePublicActions } from '@/app/actions/article.actions';
 import { pageSettingsActions } from '@/app/actions/page-settings.actions';
@@ -10,6 +11,7 @@ import { generateMetadata as buildMetadata } from '@/app/helpers/generateMetadat
 import { buildBreadcrumbJsonLd } from '@/app/helpers/breadcrumbJsonLd';
 import { buildDescription, fitTitle } from '@/app/helpers/seoText';
 import { LayoutNode, renderLayout } from '@/app/lib/layouts/renderLayout';
+import { NotFoundError } from '@/app/lib/server/errors';
 import { ServiceSectionKey } from '@/app/types';
 
 import LazyReviewForm from './_components/LazyReviewForm';
@@ -22,6 +24,19 @@ type ServicePageProps = {
   params: Promise<{ slug: string }>;
 };
 
+/**
+ * null — послуги немає (404). Збій бази прокидаємо далі: він має дати 5xx,
+ * інакше Google вважатиме живі сторінки видаленими.
+ */
+async function findService(slug: string) {
+  try {
+    return await servicePublicActions.findPublishedBySlug({ slug });
+  } catch (error) {
+    if (error instanceof NotFoundError) return null;
+    throw error;
+  }
+}
+
 const SERVICE_TITLE_SUFFIX = ' — адвокат у Києві';
 
 export async function generateMetadata({
@@ -29,15 +44,9 @@ export async function generateMetadata({
 }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  let service: Awaited<
-    ReturnType<typeof servicePublicActions.findPublishedBySlug>
-  >;
-  try {
-    service = await servicePublicActions.findPublishedBySlug({ slug });
-  } catch {
-    return {};
-  }
-  if (!service) return {};
+  const service = await findService(slug);
+
+  if (!service) return { title: 'Сторінку не знайдено | Іван Рощин' };
 
   // seoTitle з адмінки — як є; автоматичний — з брендом, лише якщо вміщається.
   const title =
@@ -98,9 +107,11 @@ function buildServiceJsonLd(service: {
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
 
-  const service = await servicePublicActions.findPublishedBySlug({
-    slug,
-  });
+  const service = await findService(slug);
+
+  if (!service) {
+    notFound();
+  }
 
   const [articles, reviews, rawLayout] = await Promise.all([
     // Раніше: list({ categorySlug: slug }) — категорії зі slug послуги не

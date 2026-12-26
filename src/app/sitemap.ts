@@ -64,7 +64,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = collectPublicPaths().map(
     path => ({
       url: toUrl(path),
-      lastModified: new Date(),
       changeFrequency: path === '/' ? 'weekly' : 'monthly',
       priority: path === '/' ? 1 : 0.6,
     })
@@ -79,14 +78,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const serviceEntries: MetadataRoute.Sitemap = services.items.map(s => ({
     url: toUrl(`/services/${s.slug}`),
-    lastModified: new Date(),
+    lastModified: toDate(s.updatedAt),
     changeFrequency: 'monthly',
     priority: 0.9,
   }));
 
   const articleEntries: MetadataRoute.Sitemap = articles.items.map(a => ({
     url: toUrl(`/blog/${a.slug}`),
-    lastModified: toDate(a.updatedAt) ?? toDate(a.publishedAt) ?? new Date(),
+    lastModified: toDate(a.updatedAt) ?? toDate(a.publishedAt),
     changeFrequency: 'monthly',
     priority: 0.7,
   }));

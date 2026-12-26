@@ -9,7 +9,7 @@ import { servicesLayout } from '@/app/resources/content/pages/services.layout';
 import {
   SERVICES_SECTIONS,
   ServicesSectionProps,
-} from './_components/services.sections';
+} from '../_components/services.sections';
 
 import type { Metadata } from 'next';
 

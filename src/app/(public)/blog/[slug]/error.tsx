@@ -1,14 +1,13 @@
 'use client';
 
+import { PublicPageError } from '../../_components/PublicPageError';
+
 export default function ErrorPage({
   error,
 }: {
   error: Error & { digest?: string };
 }) {
   return (
-    <div className="p-10">
-      <h2>Что-то пошло не так</h2>
-      <p>{error.message}</p>
-    </div>
+    <PublicPageError error={error} backHref="/blog" backLabel="До блогу" />
   );
 }

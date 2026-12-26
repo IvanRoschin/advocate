@@ -2,7 +2,7 @@ import { revalidatePath } from 'next/cache';
 import slugify from 'slugify';
 
 import { serviceQueries, serviceRepo } from '../lib/repositories';
-import { ValidationError } from '../lib/server/errors';
+import { NotFoundError } from '../lib/server/errors';
 import {
   mapPublicServiceRowToPage,
   mapServiceRowToListItem,
@@ -84,7 +84,7 @@ export const servicePublicActions = {
       const service = await serviceQueries.findPublishedBySlug(args.slug);
 
       if (!service) {
-        throw new ValidationError('Service not found');
+        throw new NotFoundError('Service not found');
       }
 
       return mapPublicServiceRowToPage(service);

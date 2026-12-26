@@ -30,7 +30,7 @@ export async function generateMetadata({
 
   const article = await articlePublicActions.findBySlug(slug);
 
-  if (!article) return {};
+  if (!article) return { title: 'Сторінку не знайдено | Іван Рощин' };
 
   const cover = article.src?.[0];
   const isDraft = article.status === 'draft' || !article.publishedAt;
@@ -62,13 +62,9 @@ export default async function BlogArticlePage({
 }: BlogArticlePageProps) {
   const { slug } = await params;
 
-  let article: Awaited<ReturnType<typeof articlePublicActions.findBySlug>>;
+  // Помилку бази не перехоплюємо: вона має дати 5xx, а не 404.
+  const article = await articlePublicActions.findBySlug(slug);
 
-  try {
-    article = await articlePublicActions.findBySlug(slug);
-  } catch {
-    notFound();
-  }
   if (!article) {
     notFound();
   }
